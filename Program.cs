@@ -48,6 +48,15 @@ do
     else if (choice == "3")
     {
         // Remove Mario Character
+        Console.WriteLine("Enter the Id of the character to remove:");
+        if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+        {
+            logger.Info($"Character Id {Id} entered");
+        }
+        else
+        {
+            logger.Error("Invalid Id");
+        }
     }
     else if (string.IsNullOrEmpty(choice))
     {
@@ -62,26 +71,30 @@ do
 logger.Info("Program ended");
 static void InputCharacter(Character character)
 {
-  Type type = character.GetType();
-  PropertyInfo[] properties = type.GetProperties();
-  var props = properties.Where(p => p.Name != "Id");
-  foreach (PropertyInfo prop in props)
-  {
-    if (prop.PropertyType == typeof(string))
+    Type type = character.GetType();
+    PropertyInfo[] properties = type.GetProperties();
+    var props = properties.Where(p => p.Name != "Id");
+    foreach (PropertyInfo prop in props)
     {
-      Console.WriteLine($"Enter {prop.Name}:");
-      prop.SetValue(character, Console.ReadLine());
-    } else if (prop.PropertyType == typeof(List<string>)) {
-      List<string> list = [];
-      do {
-        Console.WriteLine($"Enter {prop.Name} or (enter) to quit:");
-        string response = Console.ReadLine()!;
-        if (string.IsNullOrEmpty(response)){
-          break;
+        if (prop.PropertyType == typeof(string))
+        {
+            Console.WriteLine($"Enter {prop.Name}:");
+            prop.SetValue(character, Console.ReadLine());
         }
-        list.Add(response);
-      } while (true);
-      prop.SetValue(character, list);
+        else if (prop.PropertyType == typeof(List<string>))
+        {
+            List<string> list = [];
+            do
+            {
+                Console.WriteLine($"Enter {prop.Name} or (enter) to quit:");
+                string response = Console.ReadLine()!;
+                if (string.IsNullOrEmpty(response))
+                {
+                    break;
+                }
+                list.Add(response);
+            } while (true);
+            prop.SetValue(character, list);
+        }
     }
-  }
 }
