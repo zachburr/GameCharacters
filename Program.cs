@@ -10,8 +10,8 @@ logger.Info("Program started");
 
 // deserialize characters from json files
 string marioFileName = "mario.json";
-string dkFileName = "dk.cs";
-string sf2FileName = "sf2.cs";
+string dkFileName = "dk.json";
+string sf2FileName = "sf2.json";
 List<Mario> marios = [];
 List<Dk> donkeys = [];
 List<Sf2> fighters = [];
@@ -36,6 +36,7 @@ do
     Console.WriteLine("1) Display Mario Characters");
     Console.WriteLine("2) Add Mario Character");
     Console.WriteLine("3) Remove Mario Character");
+    Console.WriteLine("4) Display Donkey Kong Characters");
     Console.WriteLine("Enter to quit");
 
     // input selection
@@ -89,6 +90,15 @@ do
             logger.Error("Invalid Id");
         }
     }
+    else if (choice == "4")
+    {
+        // Display DK Characters
+        foreach (var c in donkeys)
+        {
+            Console.WriteLine(c.Display());
+        }
+    }
+    
     else if (string.IsNullOrEmpty(choice))
     {
         break;
