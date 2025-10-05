@@ -39,6 +39,7 @@ do
     Console.WriteLine("4) Display Donkey Kong Characters");
     Console.WriteLine("5) Add Donkey Kong Character");
     Console.WriteLine("6) Remove Donkey Kong Character");
+    Console.WriteLine("7) Display Street Fighter Characters");
     Console.WriteLine("Enter to quit");
 
     // input selection
@@ -133,6 +134,14 @@ do
                 File.WriteAllText(dkFileName, JsonSerializer.Serialize(donkeys));
                 logger.Info($"Character Id {Id} removed");
             }
+        }
+    }
+    else if (choice == "7")
+    {
+        // Display sf2 Characters
+        foreach (var c in fighters)
+        {
+            Console.WriteLine(c.Display());
         }
     }
     else if (string.IsNullOrEmpty(choice))
