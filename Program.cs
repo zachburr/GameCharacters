@@ -8,13 +8,27 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 
 logger.Info("Program started");
 
-// deserialize mario json from file into List<Mario>
+// deserialize characters from json files
 string marioFileName = "mario.json";
+string dkFileName = "dk.cs";
+string sf2FileName = "sf2.cs";
 List<Mario> marios = [];
+List<Dk> donkeys = [];
+List<Sf2> fighters = [];
 if (File.Exists(marioFileName))
 {
     marios = JsonSerializer.Deserialize<List<Mario>>(File.ReadAllText(marioFileName))!;
     logger.Info($"File deserialized {marioFileName}");
+}
+if (File.Exists(dkFileName))
+{
+    donkeys = JsonSerializer.Deserialize<List<Dk>>(File.ReadAllText(dkFileName))!;
+    logger.Info($"File deserialized {dkFileName}");
+}
+if (File.Exists(sf2FileName))
+{
+    fighters = JsonSerializer.Deserialize<List<Sf2>>(File.ReadAllText(sf2FileName))!;
+    logger.Info($"File deserialized {sf2FileName}");
 }
 do
 {
