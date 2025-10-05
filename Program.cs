@@ -41,6 +41,7 @@ do
     Console.WriteLine("6) Remove Donkey Kong Character");
     Console.WriteLine("7) Display Street Fighter Characters");
     Console.WriteLine("8) Add Street Fighter Character");
+    Console.WriteLine("9) Remove Street Fighter Character");
     Console.WriteLine("Enter to quit");
 
     // input selection
@@ -145,7 +146,7 @@ do
             Console.WriteLine(c.Display());
         }
     }
-        else if (choice == "8")
+    else if (choice == "8")
     {
         // Add sf2 Character
         // Generate unique Id
@@ -158,6 +159,27 @@ do
         fighters.Add(fighter);
         File.WriteAllText(sf2FileName, JsonSerializer.Serialize(fighters));
         logger.Info($"Character added: {fighter.Name}");
+    }
+    else if (choice == "9")
+    {
+        // Remove sf2 Character
+        Console.WriteLine("Enter the Id of the character to remove:");
+        if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+        {
+            logger.Info($"Character Id {Id} entered");
+            Sf2? character = fighters.FirstOrDefault(c => c.Id == Id);
+            if (character == null)
+            {
+                logger.Error($"Character Id {Id} not found");
+            }
+            else
+            {
+                fighters.Remove(character);
+                // serialize list<sf2Character> into json file
+                File.WriteAllText(sf2FileName, JsonSerializer.Serialize(fighters));
+                logger.Info($"Character Id {Id} removed");
+            }
+        }
     }
     else if (string.IsNullOrEmpty(choice))
     {
