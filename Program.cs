@@ -38,6 +38,7 @@ do
     Console.WriteLine("3) Remove Mario Character");
     Console.WriteLine("4) Display Donkey Kong Characters");
     Console.WriteLine("5) Add Donkey Kong Character");
+    Console.WriteLine("6) Remove Donkey Kong Character");
     Console.WriteLine("Enter to quit");
 
     // input selection
@@ -99,7 +100,7 @@ do
             Console.WriteLine(c.Display());
         }
     }
-        else if (choice == "5")
+    else if (choice == "5")
     {
         // Add dk Character
         // Generate unique Id
@@ -112,6 +113,27 @@ do
         donkeys.Add(donkey);
         File.WriteAllText(dkFileName, JsonSerializer.Serialize(donkeys));
         logger.Info($"Character added: {donkey.Name}");
+    }
+    else if (choice == "6")
+    {
+        // Remove dk Character
+        Console.WriteLine("Enter the Id of the character to remove:");
+        if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+        {
+            logger.Info($"Character Id {Id} entered");
+            Dk? character = donkeys.FirstOrDefault(c => c.Id == Id);
+            if (character == null)
+            {
+                logger.Error($"Character Id {Id} not found");
+            }
+            else
+            {
+                donkeys.Remove(character);
+                // serialize list<dkCharacter> into json file
+                File.WriteAllText(dkFileName, JsonSerializer.Serialize(donkeys));
+                logger.Info($"Character Id {Id} removed");
+            }
+        }
     }
     else if (string.IsNullOrEmpty(choice))
     {
