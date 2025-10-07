@@ -250,7 +250,35 @@ do
     }
     else if (choice == "12")
     {
+        Console.WriteLine("Enter the ID of the character you want to edit:");
+        if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+        {
+            logger.Info($"Character Id {Id} entered");
+            int sfIndex = fighters.FindIndex(c => c.Id == Id);
+            if (sfIndex == -1)
+            {
+                logger.Error($"Character Id {Id} not found");
+            }
+            else
+            {
+                // Console.WriteLine("Enter new character name:");
+                // string? newName = Console.ReadLine();
+                // serialize list<marioCharacter> into json file
 
+                Sf2 fighter = new()
+                {
+                    Id = fighters[sfIndex].Id
+                };
+                InputCharacter(fighter);
+                fighters[sfIndex] = fighter;
+                File.WriteAllText(sf2FileName, JsonSerializer.Serialize(fighters));
+                logger.Info($"Character Id {Id} changed");
+            }
+        }
+        else
+        {
+            logger.Error("Invalid Id");
+        }
     }
     else if (string.IsNullOrEmpty(choice))
     {
