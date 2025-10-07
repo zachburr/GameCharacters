@@ -181,6 +181,18 @@ do
             }
         }
     }
+    else if (choice == "10")
+    {
+
+    }
+    else if (choice == "11")
+    {
+
+    }
+    else if (choice == "12")
+    {
+
+    }
     else if (string.IsNullOrEmpty(choice))
     {
         break;
