@@ -186,7 +186,35 @@ do
     }
     else if (choice == "10")
     {
-
+        Console.WriteLine("Enter the ID of the character you want to edit:");
+        if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+        {
+            logger.Info($"Character Id {Id} entered");
+            int marioIndex = marios.FindIndex(c => c.Id == Id);
+            if (marioIndex == -1)
+            {
+                logger.Error($"Character Id {Id} not found");
+            }
+            else
+            {
+                // Console.WriteLine("Enter new character name:");
+                // string? newName = Console.ReadLine();
+                // serialize list<marioCharacter> into json file
+                
+                Mario mario = new()
+                {
+                    Id = marios[marioIndex].Id
+                };
+                InputCharacter(mario);
+                marios[marioIndex] = mario;
+                File.WriteAllText(marioFileName, JsonSerializer.Serialize(marios));
+                logger.Info($"Character Id {Id} changed");
+            }
+        }
+        else
+        {
+            logger.Error("Invalid Id");
+        }
     }
     else if (choice == "11")
     {
