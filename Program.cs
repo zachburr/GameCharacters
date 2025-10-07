@@ -197,9 +197,6 @@ do
             }
             else
             {
-                // Console.WriteLine("Enter new character name:");
-                // string? newName = Console.ReadLine();
-                // serialize list<marioCharacter> into json file
 
                 Mario mario = new()
                 {
@@ -229,9 +226,6 @@ do
             }
             else
             {
-                // Console.WriteLine("Enter new character name:");
-                // string? newName = Console.ReadLine();
-                // serialize list<marioCharacter> into json file
 
                 Dk donkey = new()
                 {
@@ -261,9 +255,6 @@ do
             }
             else
             {
-                // Console.WriteLine("Enter new character name:");
-                // string? newName = Console.ReadLine();
-                // serialize list<marioCharacter> into json file
 
                 Sf2 fighter = new()
                 {
